@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h2>✅ แจ้งของที่พบ</h2>
+    <p class="muted">ช่วยให้เจ้าของตัวจริงหาเจอได้ง่ายขึ้น 💚</p>
+  </div>
+
+  <form action="/report-found" method="post" enctype="multipart/form-data" class="form">
+    <label>
+      หมวดหมู่
+      <select name="category" required>
+        <option value="เงิน">เงิน</option>
+        <option value="บัตร">บัตรนักศึกษา / บัตรอื่น ๆ</option>
+        <option value="อุปกรณ์อิเล็กทรอนิกส์">อุปกรณ์อิเล็กทรอนิกส์</option>
+        <option value="เสื้อผ้า">เสื้อผ้า / ร่ม</option>
+        <option value="อื่นๆ">อื่น ๆ</option>
+      </select>
+    </label>
+
+    <label>
+      ของที่พบคืออะไร?
+      <textarea name="description" rows="3" placeholder="ตัวอย่าง: กระเป๋าสตางค์สีดำ, ร่มสีฟ้า, หูฟังไร้สายสีขาว" required></textarea>
+    </label>
+
+    <label>
+      พบที่ไหน?
+      <input type="text" name="location" placeholder="เช่น โรงอาหารตึก L, หน้าห้องสมุด" required>
+    </label>
+
+    <label>
+      วันที่พบ
+      <input type="date" name="date_str" required>
+    </label>
+
+    <label>
+      ตอนนี้ฝากของไว้ที่ไหน?
+      <input type="text" name="storage_location" placeholder="เช่น ห้องสมุดสตางค์, กองกิจการนักศึกษา" required>
+    </label>
+
+    {% if user %}
+      <p class="muted">
+        คุณเข้าสู่ระบบแล้วในชื่อ <strong>{{ user.name or user.email }}</strong>
+      </p>
+    {% else %}
+      <label>
+        ชื่อผู้พบ (ถ้าอยากให้แสดง)
+        <input type="text" name="reporter_name" placeholder="เช่น นัท, นักศึกษาชั้นปี 2">
+      </label>
+    {% endif %}
+
+    <fieldset class="fieldset">
+      <legend>ต้องการแสดงชื่อบนโพสต์ไหม?</legend>
+      <label>
+        <input type="radio" name="show_name" value="yes">
+        แสดงชื่อ
+      </label>
+      <label>
+        <input type="radio" name="show_name" value="no" checked>
+        ผู้ไม่ประสงค์ออกนาม
+      </label>
+    </fieldset>
+
+    <label>
+      รูปของที่พบ
+      <input type="file" name="image" accept="image/*">
+    </label>
+
+    <button type="submit" class="btn-primary">✅ ส่งรายการของที่พบ</button>
+  </form>
+</section>
+{% endblock %}

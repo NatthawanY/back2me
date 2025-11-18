@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Back2Me</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="/" class="logo">🔙 Back2Me</a>
+  </div>
+
+  <nav class="topbar-right">
+    <a href="/">🏠 หน้าแรก</a>
+    <a href="/report-found">✅ ฉันพบของ</a>
+    <a href="/report-lost">📢 ฉันทำของหาย</a>
+
+    {% if user %}
+      <a href="/dashboard">📋 ของของฉัน</a>
+      <span class="user-label">👤 {{ user.name or user.email }}</span>
+      <a href="/logout" class="btn-outline">ออกจากระบบ</a>
+    {% else %}
+      <a href="/login" class="btn-outline">เข้าสู่ระบบ</a>
+      <a href="/register" class="btn-primary">สมัครสมาชิก</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main class="container">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  Back2Me – Lost & Found @ SC Mahidol 💚
+</footer>
+</body>
+</html>

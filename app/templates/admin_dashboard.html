@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard - ยืนยันการรับคืน</h2>
+<p>Admin: {{ admin.name }} ({{ admin.email }})</p>
+
+<a href="/admin/expired">จัดการของหมดอายุ</a>
+
+<h3>รายการรอรับ (PENDING_PICKUP)</h3>
+<ul>
+  {% for item in pending %}
+    <li>
+      {{ item.category }} - {{ item.description }}
+      | ClaimCode: {{ item.claim_code }}
+    </li>
+  {% else %}
+    <li>ยังไม่มีรายการรอรับ</li>
+  {% endfor %}
+</ul>
+
+<h3>ค้นหา/ยืนยันด้วย Claim Code</h3>
+<form method="post" action="/admin/verify">
+  <label>Claim Code:<br><input name="claim_code" required></label><br>
+  <button type="submit">ค้นหา</button>
+</form>
+{% endblock %}

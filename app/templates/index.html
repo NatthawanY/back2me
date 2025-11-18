@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+  <div>
+    <h1>🔍 Back2Me – ระบบจัดการของหาย</h1>
+    <p>เชื่อมโยงคน “ทำของหาย” กับคน “เก็บของได้” ภายในคณะวิทยาศาสตร์ ม.มหิดล พญาไท</p>
+    <div class="hero-buttons">
+      <a href="/report-found" class="btn-primary">✅ ฉันพบของ</a>
+      <a href="/report-lost" class="btn-secondary">📢 ฉันทำของหาย</a>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <h2>🧾 ฟีดของที่มีคนพบล่าสุด</h2>
+    <p class="muted">ดูว่ามีใครพบอะไร แถวไหนบ้าง</p>
+  </div>
+
+  {% if items %}
+    <div class="grid">
+      {% for item in items %}
+        <article class="item-card">
+          {% if item.image_url %}
+            <img src="{{ item.image_url }}" alt="ภาพของที่พบ" class="item-image">
+          {% endif %}
+
+          <h3>{{ item.description }}</h3>
+          <p>📍 พบที่: <strong>{{ item.location }}</strong></p>
+
+          {% if item.storage_location %}
+            <p>🏛 ฝากไว้ที่: {{ item.storage_location }}</p>
+          {% endif %}
+
+          {% if item.date_str %}
+            <p>📅 วันที่พบ: {{ item.date_str }}</p>
+          {% endif %}
+
+          <a href="/found/{{ item.id }}" class="btn-link">ดูรายละเอียด</a>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>ยังไม่มีรายการของที่พบในระบบเลย ลองเป็นคนแรกที่ <a href="/report-found">แจ้งของที่พบ</a> ก็ได้นะ 💚</p>
+  {% endif %}
+</section>
+
+{% endblock %}

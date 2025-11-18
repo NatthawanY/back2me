@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-grid">
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span class="icon">🎒</span>
+        <span>เริ่มต้นใช้งาน Back2Me</span>
+      </div>
+      <span class="card-subtitle">แพลตฟอร์มกลางสำหรับของหายในคณะวิทย์ มหิดล</span>
+    </div>
+
+    <p style="font-size:0.9rem; color:#4b5563; margin-top:0;">
+      เลือกให้ตรงกับสถานการณ์ของคุณในตอนนี้
+    </p>
+
+    <div style="display:flex; flex-wrap:wrap; gap:0.6rem; margin:0.7rem 0 1rem;">
+      <a class="btn btn-primary" href="/found/report">
+        <span>ฉันพบของ</span> <span>📦</span>
+      </a>
+      <a class="btn btn-secondary" href="/lost/report">
+        <span>ฉันทำของหาย</span> <span>🔍</span>
+      </a>
+    </div>
+
+    <div style="font-size:0.8rem; color:#6b7280;">
+      * การแจ้ง <strong>พบของ</strong> ไม่จำเป็นต้องล็อกอิน  
+      * การแจ้ง <strong>ของหาย</strong> และติดตามสถานะ ต้องเข้าสู่ระบบ
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-title">
+        <span class="icon">🕒</span>
+        <span>รายการของที่พบล่าสุด</span>
+      </div>
+    </div>
+
+    <div class="item-list">
+      {% for item in items %}
+        <div class="item-pill">
+          <div class="item-pill-main">
+            <div><strong>{{ item.category }}</strong> · {{ item.description }}</div>
+            <div class="item-tag">
+              พบที่ {{ item.location }} · วันที่ {{ item.date_str }}
+            </div>
+          </div>
+          <a class="btn btn-ghost" href="/found/{{ item.id }}">ดู</a>
+        </div>
+      {% else %}
+        <p style="font-size:0.85rem; color:#6b7280;">
+          ยังไม่มีรายการของที่พบในระบบ
+        </p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+{% endblock %}

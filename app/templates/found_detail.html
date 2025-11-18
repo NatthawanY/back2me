@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h2>📦 รายละเอียดของที่พบ</h2>
+  </div>
+
+  <p><strong>รายละเอียดโพสต์:</strong> {{ item.description }}</p>
+  <p><strong>สถานที่พบ:</strong> {{ item.location }}</p>
+  <p><strong>ฝากไว้ที่:</strong> {{ item.storage_location }}</p>
+  <p><strong>วันที่พบ:</strong> {{ item.date_str }}</p>
+
+  {% if item.image_url %}
+    <p><img src="{{ item.image_url }}" class="detail-image"></p>
+  {% endif %}
+
+  <a href="/" class="btn-secondary">กลับหน้าแรก</a>
+</section>
+{% endblock %}

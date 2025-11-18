@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h2>📢 แจ้งของหาย</h2>
+    <p class="muted">ระบุรายละเอียดให้ชัดเจน เพื่อให้ช่วยค้นหาได้ง่ายขึ้น</p>
+  </div>
+
+  <form action="/report-lost" method="post" enctype="multipart/form-data" class="form">
+    <label>
+      หมวดหมู่
+      <select name="category" required>
+        <option value="เงิน">เงิน</option>
+        <option value="บัตร">บัตรนักศึกษา / บัตรอื่น ๆ</option>
+        <option value="อุปกรณ์อิเล็กทรอนิกส์">อุปกรณ์อิเล็กทรอนิกส์</option>
+        <option value="เสื้อผ้า">เสื้อผ้า / ร่ม</option>
+        <option value="อื่นๆ">อื่น ๆ</option>
+      </select>
+    </label>
+
+    <label>
+      รายละเอียดของที่หาย
+      <textarea name="description" rows="3" placeholder="ตัวอย่าง: กระเป๋าสตางค์สีดำ มีสติ๊กเกอร์โดเรม่อน" required></textarea>
+    </label>
+
+    <label>
+      สถานที่คาดว่าหาย
+      <input type="text" name="location" placeholder="เช่น โรงอาหารตึก L, หน้าลิฟต์ตึกฟิสิกส์" required>
+    </label>
+
+    <label>
+      วันที่คาดว่าหาย
+      <input type="date" name="date_str" required>
+    </label>
+
+    <label>
+      แนบรูป (ถ้ามี)
+      <input type="file" name="image" accept="image/*">
+    </label>
+
+    <button type="submit" class="btn-primary">📢 ส่งคำขอแจ้งของหาย</button>
+  </form>
+</section>
+{% endblock %}

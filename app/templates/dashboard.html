@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <h2>📋 ของของฉัน</h2>
+    <p class="muted">ติดตามสถานะของหายและของที่คุณแจ้งพบ</p>
+  </div>
+
+  <div class="dashboard-grid">
+    <!-- ของที่แจ้งหาย -->
+    <div>
+      <h3>📢 ของที่ฉันแจ้งหาย</h3>
+      {% if lost_items %}
+        <ul class="item-list">
+          {% for item in lost_items %}
+            <li>
+              <div class="item-row">
+                <div>
+                  <strong>{{ item.description }}</strong>
+                  <div class="muted">
+                    📍 {{ item.location }}
+                    | สถานะ:
+                    {% if item.status == "CLAIMED" %}
+                      ✅ ได้คืนแล้ว
+                    {% else %}
+                      {{ item.status or 'LOST' }}
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="item-actions">
+                  <a href="/lost/{{ item.id }}" class="btn-link">ดู</a>
+
+                  {% if item.status != "CLAIMED" %}
+                    <form method="post"
+                          action="/lost/{{ item.id }}/resolve"
+                          class="inline-form">
+                      <button type="submit" class="btn-chip success">
+                        ได้คืนแล้ว
+                      </button>
+                    </form>
+                  {% endif %}
+
+                  <form method="post"
+                        action="/lost/{{ item.id }}/delete"
+                        class="inline-form"
+                        onsubmit="return confirm('ลบโพสต์นี้ใช่ไหม?');">
+                    <button type="submit" class="btn-chip danger">
+                      ลบโพสต์
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">ยังไม่ได้แจ้งของหาย</p>
+      {% endif %}
+      <a href="/report-lost" class="btn-secondary small">+ แจ้งของหายใหม่</a>
+    </div>
+
+    <!-- ของที่แจ้งพบ -->
+    <div>
+      <h3>✅ ของที่ฉันแจ้งพบ</h3>
+      {% if found_items %}
+        <ul class="item-list">
+          {% for item in found_items %}
+            <li>
+              <div class="item-row">
+                <div>
+                  <strong>{{ item.description }}</strong>
+                  <div class="muted">
+                    📍 {{ item.location }}
+                    {% if item.storage_location %}
+                      | ฝากไว้ที่: {{ item.storage_location }}
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="item-actions">
+                  <a href="/found/{{ item.id }}" class="btn-link">ดู</a>
+                </div>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted">ยังไม่ได้แจ้งของที่พบ</p>
+      {% endif %}
+      <a href="/report-found" class="btn-secondary small">+ แจ้งของที่พบใหม่</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

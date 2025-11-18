@@ -1,0 +1,289 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  background: #f3f6fb;
+  color: #1f2933;
+}
+
+a {
+  text-decoration: none;
+  color: #2563eb;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffffcc;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e5eaf0;
+  padding: 0.6rem 1.5rem;
+}
+
+.logo {
+  font-weight: 700;
+  color: #111827;
+}
+
+.topbar-right a,
+.topbar-right span {
+  margin-left: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.user-label {
+  color: #6b7280;
+}
+
+/* Layout */
+.container {
+  max-width: 900px;
+  margin: 1.5rem auto 2.5rem;
+  padding: 0 1rem;
+}
+
+/* Hero */
+.hero {
+  background: radial-gradient(circle at 0 0, #4f46e5, #22c55e);
+  color: white;
+  border-radius: 18px;
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+}
+
+.hero h1 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+}
+
+.hero-buttons .btn-primary,
+.hero-buttons .btn-secondary {
+  margin-right: 0.6rem;
+}
+
+/* Card */
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 1.4rem 1.6rem 1.6rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  margin-bottom: 1.4rem;
+}
+
+.card-header h2 {
+  margin: 0 0 0.2rem;
+}
+
+.muted {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-secondary,
+.btn-outline,
+.btn-link {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  background: #e5f2ff;
+  color: #2563eb;
+}
+
+.btn-secondary.small {
+  margin-top: 0.5rem;
+}
+
+.btn-outline {
+  border: 1px solid #d1d5db;
+  color: #374151;
+  background: white;
+}
+
+.btn-link {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #2563eb;
+}
+
+.btn-primary.full-width {
+  width: 100%;
+  text-align: center;
+}
+
+/* Chip buttons (ได้คืนแล้ว / ลบโพสต์) */
+.btn-chip {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-chip.success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.btn-chip.danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.item-card {
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  padding: 0.8rem 0.9rem 0.9rem;
+  background: #f9fafb;
+}
+
+/* Images */
+.item-image,
+.detail-image {
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 0.6rem;
+}
+
+/* Forms */
+.form label {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.fieldset {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.fieldset legend {
+  padding: 0 0.3rem;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+/* Alerts */
+.alert {
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.alert-error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Auth card */
+.auth-card {
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.center {
+  text-align: center;
+}
+
+/* Dashboard */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+
+.item-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.item-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.inline-form {
+  display: inline;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 1rem 0 1.3rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}

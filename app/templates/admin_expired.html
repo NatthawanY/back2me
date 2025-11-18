@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>จัดการของหมดอายุ (> 1 ปี)</h2>
+
+<ul>
+  {% for item in expired %}
+    <li>
+      {{ item.category }} - {{ item.description }}
+      (พบเมื่อ: {{ item.date_str }})
+      <form method="post" action="/admin/expired/action" style="display:inline">
+        <input type="hidden" name="item_id" value="{{ item.id }}">
+        <button name="action" value="DONATED">บันทึกว่าบริจาค</button>
+        <button name="action" value="DISPOSED">บันทึกว่ากำจัด</button>
+      </form>
+    </li>
+  {% else %}
+    <li>ยังไม่มีรายการที่เกิน 1 ปี</li>
+  {% endfor %}
+</ul>
+{% endblock %}

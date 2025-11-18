@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>ตรวจสอบการรับคืน</h2>
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% elif item %}
+  <p>รหัสรับของ: {{ item.claim_code }}</p>
+  <p>ของ: {{ item.category }} - {{ item.description }}</p>
+  <p>สถานที่เก็บ: {{ item.storage_location }}</p>
+  <p>ผู้ขอรับ (User ID): {{ item.claimed_by_id }}</p>
+
+  <form method="post" action="/admin/verify/confirm">
+    <input type="hidden" name="item_id" value="{{ item.id }}">
+    <button type="submit">ยืนยันการส่งมอบ (Confirm Pickup)</button>
+  </form>
+{% endif %}
+{% endblock %}
